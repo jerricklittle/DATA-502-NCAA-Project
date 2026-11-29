@@ -988,7 +988,9 @@ win_pct_clean = win_pct_ds %>%
 instLevel_win_pct = win_pct_clean %>%
   group_by(institution_name, year) %>%
   summarize(
-    all_win_pct = mean(win_pct, na.rm = T)
+    all_wins = sum(wins, na.rm = T),
+    all_games = sum(total, na.rm = T),
+    all_win_pct = all_wins/all_games
   )
 
 # add win percentage data to instLevel ds
@@ -1013,7 +1015,8 @@ nwc_sports = d3_sports %>%
   left_join(
     win_pct_clean,
     by = c("year", "sport", "institution_name")
-  )
+  ) %>%
+  select(-win_clean)
 
 nwc_sports
 

@@ -591,22 +591,60 @@ server <- function(input, output, session) {
     metric_label <- if (input$p3_metric == "real_expense") "Total Expenses (real $)"
     else "Operating Expense per Athlete (real $)"
     
-    d <- win_pct_sports %>%
-      filter(!is.na(win_pct),
-             year >= YEAR_MIN, year <= YEAR_MAX,
-             sport == input$p3_sport,
-             institution_name %in% c(nwc, wu)) %>%
-      mutate(real_exp_athlete = real_expense/n_athletes,
-             spend = .data[[input$p3_metric]],
-             group = factor(if_else(institution_name == wu,
-                                    "Willamette University", "Other NWC Schools"),
-                            levels = c("Other NWC Schools", "Willamette University")),
-             hover = paste0("<b>", institution_name, "</b><br>",
-                            "School Year: ", school_year, "<br>",
-                            "Conference Win Rate: ", round(win_pct, 3), "<br>",
-                            metric_label, ": ", scales::dollar(spend))) %>%
-      filter(!is.na(spend)) %>%
-      arrange(year, group)
+    if (input$p3_sport == "All Sports") {
+      d <- nwc_instLevel %>%
+        filter(
+          !is.na(all_win_pct),
+          year >= YEAR_MIN, year <= YEAR_MAX,
+          institution_name %in% c(nwc, wu)
+        ) %>%
+        mutate(
+          win_pct = all_win_pct,
+          spend = if (input$p3_metric == "real_expense") {
+            real_grnd_expense
+          } else {
+            real_opexp_athlete
+          },
+          group = factor(
+            if_else(institution_name == wu,
+                    "Willamette University", "Other NWC Schools"),
+            levels = c("Other NWC Schools", "Willamette University")
+          ),
+          hover = paste0(
+            "<b>", institution_name, "</b><br>",
+            "School Year: ", school_year, "<br>",
+            "Conference Win Rate: ", round(win_pct, 3), "<br>",
+            metric_label, ": ", scales::dollar(spend)
+          )
+        ) %>%
+        filter(!is.na(spend)) %>%
+        arrange(year, group)
+    } else {
+      d <- win_pct_sports %>%
+        filter(
+          !is.na(win_pct),
+          year >= YEAR_MIN, year <= YEAR_MAX,
+          sport == input$p3_sport,
+          institution_name %in% c(nwc, wu)
+        ) %>%
+        mutate(
+          real_opexp_athlete = real_opexp / n_athletes,
+          spend = .data[[input$p3_metric]],
+          group = factor(
+            if_else(institution_name == wu,
+                    "Willamette University", "Other NWC Schools"),
+            levels = c("Other NWC Schools", "Willamette University")
+          ),
+          hover = paste0(
+            "<b>", institution_name, "</b><br>",
+            "School Year: ", school_year, "<br>",
+            "Conference Win Rate: ", round(win_pct, 3), "<br>",
+            metric_label, ": ", scales::dollar(spend)
+          )
+        ) %>%
+        filter(!is.na(spend)) %>%
+        arrange(year, group)
+    }
     shiny::validate(need(nrow(d) > 0, "No data for this selection."))
     
     trend <- d %>%
