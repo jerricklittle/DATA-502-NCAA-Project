@@ -147,8 +147,8 @@ ui <- dashboardPage(
     sidebarMenu(
       id = "tabs",
       menuItem("Spending Over Time",       tabName = "p1", icon = icon("clock")),
-      menuItem("Budget Mix",               tabName = "p2", icon = icon("chart-pie")),
-      menuItem("Spending vs. Win %",       tabName = "p3", icon = icon("trophy"))
+      menuItem("Budget Breakdown",               tabName = "p2", icon = icon("chart-pie")),
+      menuItem("Spending vs. Win Rate",       tabName = "p3", icon = icon("trophy"))
     )#,
     #div(style = "padding: 15px; font-size: 11px; color: #b8c7ce;",
         #"Maroon = Willamette\nGrey = other Northwest Conference (NWC) schools.")
