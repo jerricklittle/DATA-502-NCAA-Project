@@ -144,85 +144,206 @@ takeaway <- function(txt) {
 }
 
 # ---- UI -----------------------------------------------------------------
+# ---- UI -----------------------------------------------------------------
 ui <- dashboardPage(
   skin = "red",
+  
   dashboardHeader(
     title = div(class = "wu-brand",
                 img(src = logo_src, alt = "Willamette University"),
                 span("WU Athletics")),
-    titleWidth = 260),
+    titleWidth = 260
+  ),
+  
   dashboardSidebar(
     width = 260,
     sidebarMenu(
       id = "tabs",
-<<<<<<< HEAD
-      menuItem("Spending Over Time",       tabName = "p1", icon = icon("clock")),
-      menuItem("Budget Breakdown",               tabName = "p2", icon = icon("chart-pie")),
-      menuItem("Spending vs. Win Rate",       tabName = "p3", icon = icon("trophy"))
-=======
-      menuItem("Overview", tabName = "p4", icon = icon("star")),
+      menuItem("Introduction", tabName = "intro", icon = icon("star")),
+      menuItem("Background", tabName = "background", icon = icon("book-open")),
       menuItem("Spending Over Time", tabName = "p1", icon = icon("clock")),
-      menuItem("Budget Mix", tabName = "p2", icon = icon("chart-pie")),
-      menuItem("Spending vs. Win %", tabName = "p3", icon = icon("trophy"))
->>>>>>> a805045853394732bb444a0559c9dbe19ba17d7b
-    )#,
-    #div(style = "padding: 15px; font-size: 11px; color: #b8c7ce;",
-        #"Maroon = Willamette\nGrey = other Northwest Conference (NWC) schools.")
+      menuItem("Budget Breakdown", tabName = "p2", icon = icon("chart-pie")),
+      menuItem("Spending vs. Win Rate", tabName = "p3", icon = icon("trophy")),
+      menuItem("Conclusion", tabName = "conclusion", icon = icon("flag-checkered"))
+    )
   ),
+  
   dashboardBody(
     tags$head(tags$style(HTML(wu_css))),
+    
     tabItems(
-      tabItem("p4",
-              # Row 1: photo | proposal | photo
-              fluidRow(
-                box(width = 3, status = "danger",
-                    img(src = "PLU_Game.jpg", class = "team-photo",
-                        style = "object-position: 10% center;", alt = "Willamette football"),
-                    div(class = "photo-caption", strong("Jerrick Little"), br(), "WU Football RB")),
-                box(width = 6, height = 410, status = "danger", solidHeader = TRUE,
-                    title = "Our proposal: reallocate toward where we fall below the NWC",
-                    div(class = "overview-text",
-                        p("We propose reallocating Willamette's athletics budget toward the areas where we fall below other Northwest Conference schools, to support:"),
-                        tags$ul(
-                          tags$li(strong("Program success:"), " We need to decide what to write for these"),
-                          tags$li(strong("Recruitment:"), " They're just placeholders"),
-                          tags$li(strong("Community engagement:"), " Should we have something for this? It's in our Big Idea")),
-                        p("See the evidence: ",
-                          actionLink("go_spend",  "Spending Over Time"), " | ",
-                          actionLink("go_budget", "Budget Mix"), " | ",
-                          actionLink("go_win",    "Spending vs. Win %"))),
-                    div(class = "goal-callout",
-                        h4("Our goal"),
-                        p("A Willamette athletics department with the resources to compete for the McIlroy-Lewis Trophy again."))),
-                box(width = 3, status = "danger",
-                    img(src = "Jenna_Linfield.jpg", class = "team-photo",
-                        style = "object-position: 45% center;", alt = "Willamette softball"),
-                    div(class = "photo-caption", strong("Jenna Hopkins"), br(), "WU Softball 2B"))
+      
+      # INTRODUCTION ------------------------------------------------------
+      tabItem(
+        tabName = "intro",
+        
+        # Presenters and central message
+        fluidRow(
+          box(
+            width = 3, status = "danger",
+            img(src = "PLU_Game.jpg", class = "team-photo",
+                style = "object-position: 10% center;",
+                alt = "Jerrick Little playing football"),
+            div(class = "photo-caption",
+                strong("Jerrick Little"), br(),
+                "WU Football RB")
+          ),
+          
+          box(
+            width = 6, status = "danger", solidHeader = TRUE,
+            title = "The McIlroy-Lewis All-Sports Trophy",
+            
+            div(class = "overview-text",
+                h3("A decade of falling short of the top half",
+                   style = paste0("color:", wu_maroon,
+                                  "; font-family: Georgia; font-weight: bold;")),
+                
+                p("The McIlroy-Lewis All-Sports Trophy recognizes overall athletic excellence among Northwest Conference institutions each academic year."),
+                
+                p(strong("Since 2016, Willamette has not finished in the top half of the standings.")),
+                
+                tags$hr()
+            ),   
+            div(class = "goal-callout",
+                h4("Our central recommendation",
+                   style = paste0("color:", wu_maroon,
+                                  "; font-family: Georgia;")),
+                
+                p("Willamette should evaluate how its athletic budget is allocated and prioritize investment in areas where it falls behind NWC peers to strengthen the student-athlete experience and support competitive success.")
+            )
+          ),
+          
+          box(
+            width = 3, status = "danger",
+            img(src = "Jenna_photo2.jpeg", class = "team-photo",
+                style = "object-position: 45% center;",
+                alt = "Jenna Hopkins playing softball"),
+            div(class = "photo-caption",
+                strong("Jenna Hopkins"), br(),
+                "WU Softball INF")
+          )
+        ),
+        
+        # Headline statistics
+        fluidRow(
+          valueBox(
+            "1994",
+            "Willamette's last McIlroy-Lewis All-Sports Trophy",
+            icon = icon("trophy"),
+            color = "yellow",
+            width = 4
+          ),
+          
+          valueBox(
+            "7th of 9",
+            "Willamette's 2025-26 All-Sports finish",
+            icon = icon("ranking-star"),
+            color = "red",
+            width = 4
+          ),
+          
+          valueBox(
+            "Since 2016",
+            "Willamette has ranked 5th or lower",
+            icon = icon("poo"),
+            color = "yellow",
+            width = 4
+          )
+        ),
+        
+        # Introduction navigation
+        fluidRow(
+          box(
+            width = 12, status = "danger",
+            div(style = "text-align: center; padding: 8px;",
+                h4("Explore the analysis"),
+                actionLink("go_background", "Start with the background"),
+                "  |  ",
+                actionLink("go_spend", "Explore the spending trends"),
+                "  |  ",
+                actionLink("go_budget", "Explore the budget breakdown"),
+                "  |  ",
+                actionLink("go_win", "Explore spending and performance")
+            )
+          )
+        )
+      ),
+      
+      # BACKGROUND --------------------------------------------------------
+      tabItem(
+        tabName = "background",
+        
+        fluidRow(
+          box(
+            width = 12, status = "danger", solidHeader = TRUE,
+            title = "The Question We Investigated",
+            
+            h3(
+              "How has Willamette's athletic performance and budget investment compared with other NWC schools over the past decade?",
+              style = paste0("color:", wu_maroon,
+                             "; font-family: Georgia;")
+            )
+          )
+        ),
+        
+        fluidRow(
+          box(
+            width = 4, status = "danger",
+            title = "Athletic Spending",
+            icon("database"),
+            p("Athletic department data came from the U.S. Department of Education's Equity in Athletics Data Analysis (EADA) tool.")
+          ),
+          
+          box(
+            width = 4, status = "danger",
+            title = "Athletic Performance",
+            icon("trophy"),
+            p("Conference winning percentages were scraped from Northwest Conference school athletics websites.")
+          ),
+          
+          box(
+            width = 4, status = "danger",
+            title = "Inflation Adjustment",
+            icon("dollar-sign"),
+            p("Historical financial values were adjusted to 2025 dollars using the Higher Education Price Index (HEPI), published by the Commonfund Institute.")
+          )
+        ),
+        
+        fluidRow(
+          box(
+            width = 12, status = "danger", solidHeader = TRUE,
+            title = "What We Measured",
+            
+            fluidRow(
+              column(
+                width = 6,
+                h4("Financial measures",
+                   style = paste0("color:", wu_maroon, ";")),
+                tags$ul(
+                  tags$li(strong("Total expenses:"), " Overall institutional athletic spending."),
+                  tags$li(strong("Operating expenses per athlete:"), " Operating expenses relative to the number of student-athletes."),
+                  tags$li(strong("Coaching salaries:"), " Head and assistant coach salary expenses."),
+                  tags$li(strong("Recruiting and other expenses:"), " Additional categories within the athletic department budget.")
+                )
               ),
               
-              # Row 2: three headline boxes
-              fluidRow(
-                valueBox("1994", "Willamette's last McIlroy-Lewis All-Sports Trophy",
-                         icon = icon("trophy"), color = "yellow", width = 4),
-                valueBox("7th of 9", "Willamette's 2025-26 All-Sports finish",
-                         icon = icon("ranking-star"), color = "red", width = 4),
-                valueBox("2016", "Willamette has ranked 5th or lower since 2016",
-                         icon = icon("poo"), color = "yellow", width = 4)
-              ),
-              
-              # Row 3: collapsible About box
-              fluidRow(
-                box(width = 12, status = "danger", title = "About the data and its limits",
-                    collapsible = TRUE, collapsed = TRUE,
-                    div(
-                      p("Trophy standings come from Northwest Conference releases. Season labels follow the year the season ended (2025-26 is shown as 2026). The trophy was not awarded in 2019-20 or 2020-21."),
-                      p("Spending and win percentage data come from the U.S. Department of Education's Equity in Athletics tool, adjusted for inflation. Spending that lines up with winning does not by itself show that spending causes winning, and the Equity in Athletics data has no direct measure of community engagement spending.")))
+              column(
+                width = 6,
+                h4("Performance measure",
+                   style = paste0("color:", wu_maroon, ";")),
+                tags$ul(
+                  tags$li(strong("Conference winning percentage:"), " The proportion of conference competitions won."),
+                  tags$li(strong("NWC comparisons:"), " Willamette's spending is compared with the median of the other NWC institutions.")
+                )
               )
+            )
+          )
+        )
       ),
       # Plot 1 -----------------------------------------------------------
       tabItem("p1",
               box(width = 3, title = "Filters", status = "danger", solidHeader = TRUE,
-                  selectInput("p1_sport", "Sport", sports_all, selected = default_sport)),
+                  selectInput("p1_sport", "Sport", choices = c("All Sports", sports_all), selected = "All Sports")),
               box(width = 9, plotlyOutput("p1_plot", height = "520px"))
       ),
       # Plot 2 -----------------------------------------------------------
@@ -235,10 +356,76 @@ ui <- dashboardPage(
                   radioButtons("p3_metric", "Spending measure",
                                choices = c("Total expenses" = "real_expense",
                                            "Operating expense per athlete" = "real_opexp_athlete")),
-                  selectInput("p3_sport", "Sport", sports_nwc,
-                              selected = if (default_sport %in% sports_nwc) default_sport else sports_nwc[1]),
+                  selectInput("p3_sport", "Sport", choices = c("All Sports", sports_nwc),
+                              selected = "All Sports"),
                   helpText("Press Play or drag the slider under the plot to move through the years.")),
               box(width = 9, plotlyOutput("p3_plot", height = "560px"))
+      ),
+      # CONCLUSION -------------------------------------------------------
+      tabItem(
+        tabName = "conclusion",
+        
+        fluidRow(
+          box(
+            width = 12, status = "danger", solidHeader = TRUE,
+            title = "What the Evidence Suggests",
+            
+            h3(
+              "These are some possible reasons Willamette has lagged behind in the McIlroy-Lewis All-Sports Trophy Competition:",
+              style = paste0("color:", wu_maroon,
+                             "; font-family: Georgia;")
+            ),
+            box(
+              width = 4, status = "danger",
+              h2("01", style = paste0("color:", wu_maroon, ";")),
+              h4("Willamette historically spends less on athletics, especially since 2015")
+            ),
+            
+            box(
+              width = 4, status = "danger",
+              h2("02", style = paste0("color:", wu_maroon, ";")),
+              h4("Coaching salaries are competitive, but investment into athletes lags")
+            ),
+            
+            box(
+              width = 4, status = "danger",
+              h2("03", style = paste0("color:", wu_maroon, ";")),
+              h4("Higher athletic spending is correlated with better athletic performance")
+            )
+          )
+        ),
+        
+        fluidRow(
+          box(
+            width = 12, status = "danger", solidHeader = TRUE,
+            title = "Our Recommendation",
+            
+            h3(
+              "Evaluate opportunities to increase investment in the areas where Willamette falls behind NWC peers, particularly operating resources that more directly support student-athletes and their teams.",
+              style = paste0("color:", wu_maroon,
+                             "; font-family: Georgia; font-weight: bold;")
+            ),
+            
+            div(class = "goal-callout",
+                h4("Looking Ahead"),
+                p("Investing in our athletic programs is about more than improving standings. It is about creating an environment where student-athletes can thrive, compete, and fully participate in the Willamette experience. Strengthening our athletic resources supports both our competitive ambitions and our commitment to developing students through athletics.")
+            )
+          )
+        ),
+        
+        fluidRow(
+          box(
+            width = 12, status = "danger",
+            div(style = "text-align: center; padding: 8px;",
+                h4("Revisit the evidence"),
+                actionLink("back_spend", "Spending Over Time"),
+                "  |  ",
+                actionLink("back_budget", "Budget Breakdown"),
+                "  |  ",
+                actionLink("back_win", "Spending vs. Win Rate")
+            )
+          )
+        )
       )
     )
   )
@@ -246,30 +433,60 @@ ui <- dashboardPage(
 
 # ---- Server -------------------------------------------------------------
 server <- function(input, output, session) {
-  observeEvent(input$go_spend,  updateTabItems(session, "tabs", "p1"))
+  # Navigation from the Introduction page
+  observeEvent(input$go_background, updateTabItems(session, "tabs", "background"))
+  observeEvent(input$go_spend, updateTabItems(session, "tabs", "p1"))
   observeEvent(input$go_budget, updateTabItems(session, "tabs", "p2"))
-  observeEvent(input$go_win,    updateTabItems(session, "tabs", "p3"))
+  observeEvent(input$go_win, updateTabItems(session, "tabs", "p3"))
+  
+  # Navigation from the Conclusion page
+  observeEvent(input$back_spend, updateTabItems(session, "tabs", "p1"))
+  observeEvent(input$back_budget, updateTabItems(session, "tabs", "p2"))
+  observeEvent(input$back_win, updateTabItems(session, "tabs", "p3"))
   
   # Plot 1: expenses by year
     output$p1_plot <- renderPlotly({
-      pts <- nwc_sports %>% 
-        filter(sport == input$p1_sport, institution_name %in% nwc) %>%
-        mutate(
-          hover = paste0(
-            "<b>", institution_name, "</b><br>",
-            "Year: ", year, "<br>",
-            "Total Expenses: ", dollar(real_expense)
+      if (input$p1_sport == "All Sports") {
+        pts <- nwc_instLevel %>%
+          filter(institution_name %in% nwc) %>%
+          mutate(
+            real_expense = real_grnd_expense,
+            hover = paste0(
+              "<b>", institution_name, "</b><br>",
+              "Year: ", year, "<br>",
+              "Total Expenses: ", dollar(real_expense)
+            )
           )
-        )
-      wu_pts <- nwc_sports %>% 
-        filter(sport == input$p1_sport, institution_name == wu) %>%
-        mutate(
-          hover = paste0(
-            "<b>", institution_name, "</b><br>",
-            "Year: ", year, "<br>",
-            "Total Expenses: ", dollar(real_expense)
+        wu_pts <- nwc_instLevel %>%
+          filter(institution_name == wu) %>%
+          mutate(
+            real_expense = real_grnd_expense,
+            hover = paste0(
+              "<b>", institution_name, "</b><br>",
+              "Year: ", year, "<br>",
+              "Total Expenses: ", dollar(real_expense)
+            )
           )
-        )
+      } else {
+        pts <- nwc_sports %>%
+          filter(sport == input$p1_sport, institution_name %in% nwc) %>%
+          mutate(
+            hover = paste0(
+              "<b>", institution_name, "</b><br>",
+              "Year: ", year, "<br>",
+              "Total Expenses: ", dollar(real_expense)
+            )
+          )
+        wu_pts <- nwc_sports %>%
+          filter(sport == input$p1_sport, institution_name == wu) %>%
+          mutate(
+            hover = paste0(
+              "<b>", institution_name, "</b><br>",
+              "Year: ", year, "<br>",
+              "Total Expenses: ", dollar(real_expense)
+            )
+          )
+      }
       shiny::validate(need(nrow(pts) > 0, "No data for this sport."))
       
       p <- ggplot(pts, aes(x = year, y = real_expense)) +
