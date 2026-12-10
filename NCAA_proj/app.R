@@ -348,14 +348,15 @@ ui <- dashboardPage(
       ),
       # Plot 2 -----------------------------------------------------------
       tabItem("p2",
-              box(width = 12, plotlyOutput("p2_plot", height = "520px"))
+              box(width = 12, plotlyOutput("p2_plot", height = "520px"),
+                  helpText("Press Play or drag the slider under the plot to move through the years."))
       ),
       # Plot 3 -----------------------------------------------------------
       tabItem("p3",
               box(width = 3, title = "Filters", status = "danger", solidHeader = TRUE,
                   radioButtons("p3_metric", "Spending measure",
-                               choices = c("Total expenses" = "real_expense",
-                                           "Operating expense per athlete" = "real_opexp_athlete")),
+                               choices = c("Operating expense per athlete" = "real_opexp_athlete",
+                                           "Total expenses" = "real_expense")),
                   selectInput("p3_sport", "Sport", choices = c("All Sports", sports_nwc),
                               selected = "All Sports"),
                   helpText("Press Play or drag the slider under the plot to move through the years.")),
@@ -579,7 +580,7 @@ server <- function(input, output, session) {
         shapes = list(list(type = "line", x0 = 0, x1 = 0, y0 = 0, y1 = 1, yref = "paper",
                            line = list(dash = "dash", color = "black", width = 1)))
       ) %>%
-      animation_opts(frame = 900, transition = 700, easing = "cubic-in-out", redraw = FALSE) %>%
+      animation_opts(frame = 1700, transition = 700, easing = "cubic-in-out", redraw = FALSE) %>%
       animation_slider(currentvalue = list(prefix = "School Year: ", font = list(color = wu_maroon), xanchor = "left"), y = -.1) %>%
       animation_button(x = 1, xanchor = "right", y = -.31, yanchor = "bottom") %>%
       plotly::config(displayModeBar = FALSE)
@@ -686,7 +687,7 @@ server <- function(input, output, session) {
         legend = list(title = list(text = "Institution"), orientation = "h", x = 0, xanchor = "left", y = 1.1),
         margin = list(t = 80, r = 25)
       ) %>%
-      animation_opts(frame = 900, transition = 700, easing = "cubic-in-out", redraw = T) %>%
+      animation_opts(frame = 1700, transition = 700, easing = "cubic-in-out", redraw = T) %>%
       animation_slider(currentvalue = list(prefix = "School Year: ", font = list(color = wu_maroon), xanchor = "left"), y = -.1) %>%
       animation_button(x = 1, xanchor = "right", y = -.31, yanchor = "bottom") %>%
       plotly::config(displayModeBar = FALSE)
